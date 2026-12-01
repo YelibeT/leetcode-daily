@@ -4,26 +4,20 @@ class Solution(object):
         #union find
         """
 
-        N = len(edges)
-        parent = [i for i in range(N + 1)]
-        rank = [1] * (N + 1)
-        def find(n):
-            if n != parent[n]:
-                parent[n] = find(parent[n])
-            return parent[n]
-        def union(n1, n2):
-            parent1, parent2 = find(n1), find(n2)
-            if parent1 == parent2:
-                return False
-            #rank  
-            if rank[parent1] > rank[parent2]:
-                parent[parent2] = parent1
-                rank[parent1] += rank[parent2]
-            else:
-                parent[parent1] = parent2
-                rank[parent2] += rank[parent1]
-            return True
-        for n1, n2 in edges:
-            if not union(n1, n2):#the edge that caused the cycle
-                return [n1, n2]
+        parent = [i for i in range(len(edges) + 1)]
+        print(parent)
+        def find(x):
+            if parent[x] != x:
+                parent[x] = find(parent[x])
+            return parent[x]
+        
+        for u, v in edges:
+            rootU = find(u)
+            rootV = find(v)
+            
+
+            if rootU == rootV:
+                return [u, v]
+
+            parent[rootV] = rootU #make connections
         

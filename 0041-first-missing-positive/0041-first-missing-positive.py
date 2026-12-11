@@ -1,23 +1,19 @@
-class Solution(object):
-    def firstMissingPositive(self, nums):
-        """
-        preprocessing
-        inplace marking
-        o(n)
-        """
-        for i in range(len(nums)):
-            if nums[i] < 0:
-                nums[i] = 0
-                
-        for i in range(len(nums)):
-            val = abs(nums[i])
-            if 1 <= val <= len(nums):
-                if nums[val - 1] > 0:
-                    nums[val - 1] *= -1
-                elif nums[val - 1] == 0:
-                    nums[val - 1] = -1 * (len(nums) + 1)
+class Solution:
+    def firstMissingPositive(self, nums: List[int]) -> int:
+        i = 0
 
-        for i in range(1, len(nums) + 1):
-            if nums[i - 1] >= 0:
-                return i
+        while i < len(nums):
+            correct_index = nums[i] - 1
+
+            if 1 <= nums[i] <= len(nums) and nums[i] != nums[correct_index]:
+                nums[i], nums[correct_index] = nums[correct_index], nums[i]
+            else:
+                i += 1
+
+        for i in range(len(nums)):
+            if nums[i] != i + 1:
+                return i + 1
+
         return len(nums) + 1
+
+        
